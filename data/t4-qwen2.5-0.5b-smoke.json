@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "project": "Token Lab",
+    "title": "Pipeline validation: Qwen2.5-0.5B-Instruct on Tesla T4",
+    "generated_at": "2026-12-30",
+    "gpu": "NVIDIA Tesla T4",
+    "gpu_memory_gib": 16,
+    "gpu_price_cny_per_hour": 0.78,
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_dtype": "float16",
+    "benchmark": {
+      "tool": "vllm bench serve",
+      "dataset": "random",
+      "ignore_eos": true,
+      "input_len": 128,
+      "output_len": 64,
+      "num_prompts": 8,
+      "note": "Smoke test only. Different model, model size, and input/output lengths from the A100 run; do not compare directly."
+    }
+  },
+  "runs": [
+    {
+      "id": "t4-0.5b-c1",
+      "context": "128",
+      "input_len": 128,
+      "output_len": 64,
+      "concurrency": 1,
+      "num_prompts": 8,
+      "successful_requests": 8,
+      "failed_requests": 0,
+      "duration_s": 2.77,
+      "output_tok_s": 184.56,
+      "ttft_mean_ms": 26.84,
+      "tpot_mean_ms": 5.07
+    },
+    {
+      "id": "t4-0.5b-c8",
+      "context": "128",
+      "input_len": 128,
+      "output_len": 64,
+      "concurrency": 8,
+      "num_prompts": 8,
+      "successful_requests": 8,
+      "failed_requests": 0,
+      "duration_s": 0.60,
+      "output_tok_s": 847.39,
+      "ttft_mean_ms": 89.79,
+      "tpot_mean_ms": 8.11
+    }
+  ]
+}

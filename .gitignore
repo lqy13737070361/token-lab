@@ -1,0 +1,15 @@
+# vLLM raw benchmark output (not normalized)
+results/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# local scratch
+.tmp/
